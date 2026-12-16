@@ -3,278 +3,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Christmas Wish</title>
+<title>For My Little Seventeen | Merry Christmas</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 20%,#285d4b,#0c3028 55%,#061b18);
- color:#f6e8c5;
- font-family:"Microsoft YaHei",sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.card{
- position:relative;
- width:90%;
- max-width:650px;
- padding:55px 25px;
- text-align:center;
- border:1px solid #d8bd83;
- border-radius:25px;
- background:rgba(255,255,255,.045);
- box-shadow:0 20px 80px #0008;
- backdrop-filter:blur(12px);
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    background:
+        radial-gradient(ellipse at 50% 15%, #245847 0%, transparent 55%),
+        linear-gradient(145deg, #061c18, #103b30 55%, #061b17);
+    font-family: "Georgia", "Songti SC", serif;
+    color: #f5e8c9;
 }
 
-.top{
- font-size:12px;
- letter-spacing:6px;
- color:#d9bd80;
+/* 背景光晕 */
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #d8bd83;
+    filter: blur(150px);
+    opacity: .10;
+    pointer-events: none;
 }
 
-h1{
- font-family:Georgia,"Songti SC",serif;
- font-size:clamp(38px,8vw,60px);
- font-weight:normal;
- letter-spacing:8px;
- margin:25px 0 12px;
- color:#f0d9a3;
+.glow.one {
+    top: -150px;
+    left: -100px;
 }
 
-.subtitle{
- font-size:14px;
- letter-spacing:3px;
- color:#ded6c2;
+.glow.two {
+    bottom: -180px;
+    right: -100px;
 }
 
-.tree{
- font-size:75px;
- margin:25px 0;
- filter:drop-shadow(0 0 20px #d8bd8366);
+/* 主卡片 */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    padding: 55px 35px 45px;
+    text-align: center;
+    border: 1px solid rgba(225, 197, 137, .65);
+    border-radius: 5px;
+    background:
+        linear-gradient(145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.025));
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.4),
+        inset 0 0 50px rgba(255,255,255,.025);
+    backdrop-filter: blur(15px);
+    z-index: 2;
 }
 
-.title{
- font-size:13px;
- letter-spacing:4px;
- color:#d8bd83;
- margin-bottom:22px;
+/* 内部金色边框 */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(225,197,137,.23);
+    pointer-events: none;
 }
 
-.timer{
- display:flex;
- justify-content:center;
- gap:12px;
+/* 顶部文字 */
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 7px;
+    color: #d9bd82;
+    text-transform: uppercase;
 }
 
-.box{
- min-width:75px;
- padding:17px 8px;
- border:1px solid #d8bd8366;
- border-radius:12px;
- background:#ffffff08;
+/* 标题 */
+h1 {
+    margin-top: 28px;
+    font-size: clamp(38px, 8vw, 62px);
+    font-weight: normal;
+    letter-spacing: 10px;
+    color: #f0d9a8;
+    text-shadow: 0 0 25px rgba(232,205,145,.2);
 }
 
-.num{
- font-family:Georgia,serif;
- font-size:35px;
- color:#f4dfae;
+.subtitle {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #e1d7c1;
 }
 
-.unit{
- font-size:11px;
- margin-top:8px;
- letter-spacing:2px;
- color:#d9d0bc;
+/* 圣诞树 */
+.tree {
+    margin: 28px 0;
+    font-size: 65px;
+    filter: drop-shadow(0 0 18px rgba(235,207,145,.35));
+    animation: treeGlow 3s ease-in-out infinite alternate;
 }
 
-.note{
- margin-top:30px;
- line-height:2;
- font-size:13px;
- color:#d8d1c1;
+@keyframes treeGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
 }
 
-#blessing{
- display:none;
- margin-top:25px;
- padding-top:25px;
- border-top:1px solid #d8bd8366;
- font-size:15px;
- line-height:2.5;
+/* 金色分割线 */
+.line {
+    width: 90px;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e3c78d,
+        transparent
+    );
 }
 
-.signature{
- color:#e7cd92;
- letter-spacing:4px;
- margin-top:20px;
+/* 倒计时标题 */
+.count-title {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #dfc68f;
+    margin-bottom: 25px;
 }
 
-.footer{
- margin-top:35px;
- font-size:10px;
- letter-spacing:4px;
- color:#c8b991;
+/* 倒计时 */
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
 }
 
-.snow{
- position:fixed;
- top:-15px;
- color:white;
- pointer-events:none;
- animation:fall linear infinite;
- opacity:.7;
+.time-box {
+    width: 95px;
+    padding: 18px 5px;
+    border: 1px solid rgba(220,195,139,.38);
+    background: rgba(255,255,255,.045);
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(255,255,255,.025);
 }
 
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg)}
+.number {
+    font-size: 36px;
+    color: #f3dfb1;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
 }
 
-@media(max-width:420px){
- .card{padding:40px 12px}
- .box{min-width:0;flex:1;padding:13px 3px}
- .num{font-size:27px}
- .timer{gap:7px}
+.unit {
+    margin-top: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c8b991;
+}
+
+/* 倒计时下面的文字 */
+.note {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    color: #d8d2c2;
+}
+
+/* 祝福内容 */
+.blessing {
+    display: none;
+    margin: 30px auto 0;
+    max-width: 470px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(220,195,139,.35);
+    animation: appear 2s ease forwards;
+}
+
+.blessing h2 {
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #f0d9a8;
+    margin-bottom: 25px;
+}
+
+.blessing p {
+    font-family: "Songti SC", "SimSun", serif;
+    font-size: 15px;
+    line-height: 2.5;
+    letter-spacing: 1px;
+    color: #f1e8d5;
+}
+
+.signature {
+    margin-top: 28px;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #e4c88e;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 底部 */
+.footer {
+    margin-top: 38px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #bcae89;
+}
+
+/* 雪花 */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: #fff;
+    opacity: .7;
+    pointer-events: none;
+    z-index: 1;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* 星光 */
+.star {
+    position: fixed;
+    color: #f4dcaa;
+    animation: twinkle 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.3); }
+}
+
+/* 手机适配 */
+@media(max-width:480px) {
+    .card {
+        padding: 45px 17px 35px;
+    }
+
+    h1 {
+        letter-spacing: 6px;
+    }
+
+    .timer {
+        gap: 7px;
+    }
+
+    .time-box {
+        flex: 1;
+        min-width: 0;
+        padding: 15px 2px;
+    }
+
+    .number {
+        font-size: 27px;
+    }
+
+    .unit {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .blessing p {
+        font-size: 14px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="glow one"></div>
+<div class="glow two"></div>
 
- <div class="top">A LITTLE CHRISTMAS SURPRISE</div>
+<main class="card">
 
- <h1>圣诞快乐</h1>
+    <div class="eyebrow">
+        A LITTLE CHRISTMAS SURPRISE
+    </div>
 
- <div class="subtitle">
- 愿冬日温柔，愿美好如期而至
- </div>
+    <h1>圣诞快乐</h1>
 
- <div class="tree">🎄</div>
+    <div class="subtitle">
+        愿冬日温柔，愿美好如期而至
+    </div>
 
- <div id="countdown">
+    <div class="tree">🎄</div>
 
-  <div class="title">
-  距离圣诞惊喜开启还有
-  </div>
+    <div class="line"></div>
 
-  <div class="timer">
+    <section id="countdown">
 
-   <div class="box">
-    <div class="num" id="days">00</div>
-    <div class="unit">DAYS</div>
-   </div>
+        <div class="count-title">
+            距离圣诞惊喜开启还有
+        </div>
 
-   <div class="box">
-    <div class="num" id="hours">00</div>
-    <div class="unit">HOURS</div>
-   </div>
+        <div class="timer">
 
-   <div class="box">
-    <div class="num" id="minutes">00</div>
-    <div class="unit">MINUTES</div>
-   </div>
+            <div class="time-box">
+                <div class="number" id="days">00</div>
+                <div class="unit">DAYS</div>
+            </div>
 
-   <div class="box">
-    <div class="num" id="seconds">00</div>
-    <div class="unit">SECONDS</div>
-   </div>
+            <div class="time-box">
+                <div class="number" id="hours">00</div>
+                <div class="unit">HOURS</div>
+            </div>
 
-  </div>
+            <div class="time-box">
+                <div class="number" id="minutes">00</div>
+                <div class="unit">MINUTES</div>
+            </div>
 
-  <div class="note">
-   把这一份期待，留给圣诞节。<br>
-   愿所有美好，都在这个冬天如约而至。
-  </div>
+            <div class="time-box">
+                <div class="number" id="seconds">00</div>
+                <div class="unit">SECONDS</div>
+            </div>
 
- </div>
+        </div>
 
- <div id="blessing">
+        <div class="note">
+            把这一份期待，留给圣诞节。<br>
+            愿所有美好，都在这个冬天如约而至。
+        </div>
 
-  愿你被温柔与好运环绕，<br>
-  有喜欢的生活，也有奔赴热爱的勇气。<br>
-  愿新的一岁平安喜乐，心中有光。<br>
-  愿你所期待的，都能慢慢实现。
+    </section>
 
-  <div class="signature">
-  MERRY CHRISTMAS
-  </div>
+    <!-- 圣诞祝福 -->
 
- </div>
+    <section class="blessing" id="blessing">
 
- <div class="footer">
-  DECEMBER 25 · 2026
- </div>
+        <h2>亲爱的小十七：</h2>
 
-</div>
+        <p>
+            圣诞快乐！<br>
+            愿你被温柔与好运环绕，<br>
+            有喜欢的生活，也有奔赴热爱的勇气。<br>
+            愿新的一岁平安喜乐，心中有光。<br>
+            愿你所期待的，都能慢慢实现。
+        </p >
+
+        <div class="signature">
+            —— 爱你的姐姐
+        </div>
+
+    </section>
+
+    <div class="footer">
+        MERRY CHRISTMAS · 2026
+    </div>
+
+</main>
 
 <script>
 
-const target =
-new Date("2026-12-25T00:00:00+08:00").getTime();
+// 北京时间：2026年12月25日 00:00
+const target = new Date(
+    "2026-12-25T00:00:00+08:00"
+).getTime();
 
-function update(){
+function updateCountdown() {
 
- const left=target-Date.now();
-
- if(left<=0){
-
-  document.getElementById("countdown").style.display="none";
-
-  document.getElementById("blessing").style.display="block";
-
-  return;
- }
-
- document.getElementById("days").innerText=
- Math.floor(left/86400000);
-
- document.getElementById("hours").innerText=
- Math.floor(left%86400000/3600000);
-
- document.getElementById("minutes").innerText=
- Math.floor(left%3600000/60000);
-
- document.getElementById("seconds").innerText=
- Math.floor(left%60000/1000);
-
-}
-
-update();
-setInterval(update,1000);
-
-// 飘雪效果
-for(let i=0;i<45;i++){
-
- const snow=document.createElement("div");
-
- snow.className="snow";
- snow.innerHTML="❄";
-
- snow.style.left=Math.random()*100+"vw";
-
- snow.style.fontSize=
- (8+Math.random()*13)+"px";
-
- snow.style.animationDuration=
- (7+Math.random()*12)+"s";
-
- snow.style.animationDelay=
- (-Math.random()*15)+"s";
-
- document.body.appendChild(snow);
-
-}
-
-</script>
-
-</body>
-</html>
+    const now = Date.now();
+ 
