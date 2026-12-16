@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Wish</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 20%,#285d4b,#0c3028 55%,#061b18);
+ color:#f6e8c5;
+ font-family:"Microsoft YaHei",sans-serif;
+}
+
+.card{
+ position:relative;
+ width:90%;
+ max-width:650px;
+ padding:55px 25px;
+ text-align:center;
+ border:1px solid #d8bd83;
+ border-radius:25px;
+ background:rgba(255,255,255,.045);
+ box-shadow:0 20px 80px #0008;
+ backdrop-filter:blur(12px);
+}
+
+.top{
+ font-size:12px;
+ letter-spacing:6px;
+ color:#d9bd80;
+}
+
+h1{
+ font-family:Georgia,"Songti SC",serif;
+ font-size:clamp(38px,8vw,60px);
+ font-weight:normal;
+ letter-spacing:8px;
+ margin:25px 0 12px;
+ color:#f0d9a3;
+}
+
+.subtitle{
+ font-size:14px;
+ letter-spacing:3px;
+ color:#ded6c2;
+}
+
+.tree{
+ font-size:75px;
+ margin:25px 0;
+ filter:drop-shadow(0 0 20px #d8bd8366);
+}
+
+.title{
+ font-size:13px;
+ letter-spacing:4px;
+ color:#d8bd83;
+ margin-bottom:22px;
+}
+
+.timer{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+}
+
+.box{
+ min-width:75px;
+ padding:17px 8px;
+ border:1px solid #d8bd8366;
+ border-radius:12px;
+ background:#ffffff08;
+}
+
+.num{
+ font-family:Georgia,serif;
+ font-size:35px;
+ color:#f4dfae;
+}
+
+.unit{
+ font-size:11px;
+ margin-top:8px;
+ letter-spacing:2px;
+ color:#d9d0bc;
+}
+
+.note{
+ margin-top:30px;
+ line-height:2;
+ font-size:13px;
+ color:#d8d1c1;
+}
+
+#blessing{
+ display:none;
+ margin-top:25px;
+ padding-top:25px;
+ border-top:1px solid #d8bd8366;
+ font-size:15px;
+ line-height:2.5;
+}
+
+.signature{
+ color:#e7cd92;
+ letter-spacing:4px;
+ margin-top:20px;
+}
+
+.footer{
+ margin-top:35px;
+ font-size:10px;
+ letter-spacing:4px;
+ color:#c8b991;
+}
+
+.snow{
+ position:fixed;
+ top:-15px;
+ color:white;
+ pointer-events:none;
+ animation:fall linear infinite;
+ opacity:.7;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+@media(max-width:420px){
+ .card{padding:40px 12px}
+ .box{min-width:0;flex:1;padding:13px 3px}
+ .num{font-size:27px}
+ .timer{gap:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+ <div class="top">A LITTLE CHRISTMAS SURPRISE</div>
+
+ <h1>圣诞快乐</h1>
+
+ <div class="subtitle">
+ 愿冬日温柔，愿美好如期而至
+ </div>
+
+ <div class="tree">🎄</div>
+
+ <div id="countdown">
+
+  <div class="title">
+  距离圣诞惊喜开启还有
+  </div>
+
+  <div class="timer">
+
+   <div class="box">
+    <div class="num" id="days">00</div>
+    <div class="unit">DAYS</div>
+   </div>
+
+   <div class="box">
+    <div class="num" id="hours">00</div>
+    <div class="unit">HOURS</div>
+   </div>
+
+   <div class="box">
+    <div class="num" id="minutes">00</div>
+    <div class="unit">MINUTES</div>
+   </div>
+
+   <div class="box">
+    <div class="num" id="seconds">00</div>
+    <div class="unit">SECONDS</div>
+   </div>
+
+  </div>
+
+  <div class="note">
+   把这一份期待，留给圣诞节。<br>
+   愿所有美好，都在这个冬天如约而至。
+  </div>
+
+ </div>
+
+ <div id="blessing">
+
+  愿你被温柔与好运环绕，<br>
+  有喜欢的生活，也有奔赴热爱的勇气。<br>
+  愿新的一岁平安喜乐，心中有光。<br>
+  愿你所期待的，都能慢慢实现。
+
+  <div class="signature">
+  MERRY CHRISTMAS
+  </div>
+
+ </div>
+
+ <div class="footer">
+  DECEMBER 25 · 2026
+ </div>
+
+</div>
+
+<script>
+
+const target =
+new Date("2026-12-25T00:00:00+08:00").getTime();
+
+function update(){
+
+ const left=target-Date.now();
+
+ if(left<=0){
+
+  document.getElementById("countdown").style.display="none";
+
+  document.getElementById("blessing").style.display="block";
+
+  return;
+ }
+
+ document.getElementById("days").innerText=
+ Math.floor(left/86400000);
+
+ document.getElementById("hours").innerText=
+ Math.floor(left%86400000/3600000);
+
+ document.getElementById("minutes").innerText=
+ Math.floor(left%3600000/60000);
+
+ document.getElementById("seconds").innerText=
+ Math.floor(left%60000/1000);
+
+}
+
+update();
+setInterval(update,1000);
+
+// 飘雪效果
+for(let i=0;i<45;i++){
+
+ const snow=document.createElement("div");
+
+ snow.className="snow";
+ snow.innerHTML="❄";
+
+ snow.style.left=Math.random()*100+"vw";
+
+ snow.style.fontSize=
+ (8+Math.random()*13)+"px";
+
+ snow.style.animationDuration=
+ (7+Math.random()*12)+"s";
+
+ snow.style.animationDelay=
+ (-Math.random()*15)+"s";
+
+ document.body.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>
